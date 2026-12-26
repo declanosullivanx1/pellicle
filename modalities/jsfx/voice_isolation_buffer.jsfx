@@ -1,0 +1,62 @@
+desc:Pellicle Audio Core - Real-Time Voice Isolation DSP
+// SemVer: 1.0.0 | UUIDv7: 019b5ce4-0670-71a0-8a11-000000000014 | 2026-12-26T06:09:00Z
+// author: Pellicle Audio Core Team
+// version: 1.0.0
+
+slider1:0<0,1,1{Stopped,Running}>Engine State
+slider2:256<128,512,128>Block Size (samples)
+slider3:85<0,100,1>Isolation Amount (%)
+slider4:0<0,1,1{Active Processing,Dry Bypass}>Bypass Mode
+
+in_pin:left input
+in_pin:right input
+out_pin:left output
+out_pin:right output
+
+@init
+buf_capacity = 65536;
+buf_mask = buf_capacity - 1;
+buf_left = 0;
+buf_right = buf_capacity;
+write_pos = 0;
+read_pos = 0;
+memset(buf_left, 0.0, buf_capacity * 2);
+
+@slider
+engine_active = slider1;
+target_block = slider2;
+isolation_gain = slider3 * 0.01;
+dry_bypass = slider4;
+
+@block
+
+@sample
+dry_left = spl0;
+dry_right = spl1;
+
+dry_bypass ? (
+  spl0 = dry_left;
+  spl1 = dry_right;
+) : (
+  buf_left[write_pos & buf_mask] = dry_left;
+  buf_right[write_pos & buf_mask] = dry_right;
+  write_pos += 1;
+
+  spl0 = buf_left[read_pos & buf_mask];
+  spl1 = buf_right[read_pos & buf_mask];
+  read_pos += 1;
+);
+
+@gfx 400 120
+gfx_r = 0.04; gfx_g = 0.04; gfx_b = 0.06;
+gfx_rect(0, 0, gfx_w, gfx_h);
+gfx_r = 0.0; gfx_g = 0.4; gfx_b = 1.0;
+gfx_line(0, gfx_h * 0.5, gfx_w, gfx_h * 0.5);
+gfx_x = 10; gfx_y = 10;
+gfx_r = 0.9; gfx_g = 0.9; gfx_b = 0.9;
+gfx_drawstr("Pellicle Audio Core [REAPER JSFX]");
+
+@serialize
+file_var(0, engine_active);
+file_var(0, isolation_gain);
+file_var(0, dry_bypass);

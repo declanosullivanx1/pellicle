@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://specs.pellicle.internal/schemas/FRAME_BLK_V1.json",
+  "title": "AudioFrameBlockSchemaV1",
+  "description": "Canonical uncompressed floating-point audio block. SemVer: 1.0.0 | UUIDv7: 019b5ce4-0670-71a0-8a11-00000000000f | 2026-12-26T06:09:00Z",
+  "type": "object",
+  "required": ["timestamp_ns", "sample_rate", "channels", "block_size", "samples"],
+  "additionalProperties": false,
+  "properties": {
+    "timestamp_ns": { "type": "integer", "minimum": 0 },
+    "sample_rate": { "type": "integer", "enum": [48000] },
+    "channels": { "type": "integer", "enum": [1] },
+    "block_size": { "type": "integer", "enum": [128, 256, 512] },
+    "samples": {
+      "type": "array",
+      "items": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+    }
+  }
+}

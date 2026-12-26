@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Metadata Lineage: SemVer: 1.0.0 | UUIDv7: 019b5ce4-0670-71a0-8a11-000000000004 | 2026-12-26T06:09:00Z -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d0e12">
+  <meta name="description" content="Pellicle Audio Core - Real-Time Voice Isolation Engine">
+  <title>Pellicle Audio Core</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app-container">
+    <header id="header-bar">
+      <div class="title-group">
+        <h1>Pellicle DSP</h1>
+        <span class="subtitle">Voice Core v1.0.0</span>
+      </div>
+      <span id="lifecycle-badge" class="badge badge-unstarted" aria-live="polite">OFFLINE</span>
+    </header>
+
+    <section id="state-container" class="state-empty" role="region" aria-label="Engine Status">
+      <div id="status-banner" role="alert">Tap Start to initialize local microphone capture.</div>
+    </section>
+
+    <section id="control-panel">
+      <div class="control-row">
+        <label for="strength-slider" id="strength-label">Isolation Strength: <strong id="strength-value">85%</strong></label>
+        <input type="range" id="strength-slider" min="0" max="100" value="85" step="1" aria-labelledby="strength-label">
+      </div>
+
+      <div class="action-grid">
+        <button id="btn-toggle-engine" class="btn btn-primary" type="button">Start Microphone</button>
+        <button id="btn-toggle-bypass" class="btn btn-secondary" type="button" disabled>Bypass: Off</button>
+      </div>
+    </section>
+
+    <section id="visualizer-container" aria-label="Acoustic Visualizer">
+      <canvas id="meter-canvas" width="600" height="120"></canvas>
+      <div id="telemetry-grid">
+        <div class="telemetry-card">
+          <span class="telemetry-label">Input RMS</span>
+          <span class="telemetry-value" id="val-rms-in">-100.0 dB</span>
+        </div>
+        <div class="telemetry-card">
+          <span class="telemetry-label">Output RMS</span>
+          <span class="telemetry-value" id="val-rms-out">-100.0 dB</span>
+        </div>
+        <div class="telemetry-card">
+          <span class="telemetry-label">Noise Cut</span>
+          <span class="telemetry-value" id="val-reduction">0.0 dB</span>
+        </div>
+        <div class="telemetry-card">
+          <span class="telemetry-label">XRuns</span>
+          <span class="telemetry-value" id="val-xruns">0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

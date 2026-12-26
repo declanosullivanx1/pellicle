@@ -1,0 +1,14 @@
+# Pellicle Audio Core - Locked Production & Testing Dependencies
+# SemVer: 1.0.0 | UUIDv7: 019b5ce4-0670-71a0-8a11-000000000003 | 2026-12-26T06:09:00Z
+numpy>=1.26.2
+scipy>=1.11.4
+sounddevice>=0.4.6
+PySide6>=6.6.1
+torch>=2.2.0
+onnx>=1.15.0
+onnxruntime>=1.17.0
+pytest>=8.0.0
+jsonschema>=4.21.0
+flake8>=7.0.0
+bandit>=1.7.7
+PyInstaller>=6.4.0
